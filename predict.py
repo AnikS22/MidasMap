@@ -46,7 +46,6 @@ def main():
         else args.device if args.device != "auto" else "cpu"
     )
 
-    # Load model
     model = ImmunogoldCenterNet(
         bifpn_channels=cfg["model"]["bifpn_channels"],
         bifpn_rounds=cfg["model"]["bifpn_rounds"],
@@ -61,7 +60,6 @@ def main():
     print(f"Loaded checkpoint from epoch {ckpt.get('epoch', '?')}, "
           f"val_f1={ckpt.get('val_f1_mean', '?')}")
 
-    # Load image
     if args.fold:
         from src.preprocessing import discover_synapse_data, load_synapse
         records = discover_synapse_data(cfg["data"]["root"], cfg["data"]["synapse_ids"])
@@ -91,7 +89,6 @@ def main():
             device=device,
         )
 
-    # Extract detections
     heatmap_t = torch.from_numpy(heatmap_np)
     offset_t = torch.from_numpy(offset_np)
 
@@ -112,7 +109,6 @@ def main():
         detections, cfg["postprocessing"]["cross_class_nms_distance_px"],
     )
 
-    # Print results
     n_6nm = sum(1 for d in detections if d["class"] == "6nm")
     n_12nm = sum(1 for d in detections if d["class"] == "12nm")
     print(f"\nDetections: {n_6nm} 6nm, {n_12nm} 12nm ({len(detections)} total)")
@@ -129,7 +125,6 @@ def main():
             print(f"  {cls}: F1={r['f1']:.3f}, P={r['precision']:.3f}, "
                   f"R={r['recall']:.3f} (TP={r['tp']}, FP={r['fp']}, FN={r['fn']})")
 
-    # Save visualization
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     overlay_annotations(

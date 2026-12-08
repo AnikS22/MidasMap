@@ -77,7 +77,6 @@ def validate_epoch(
             device=device,
         )
 
-    # Extract detections
     heatmap_t = torch.from_numpy(heatmap_np)
     offset_t = torch.from_numpy(offset_np)
 
@@ -165,12 +164,10 @@ def train_phase(
         avg_hm = epoch_hm_loss / max(n_batches, 1)
         avg_off = epoch_off_loss / max(n_batches, 1)
 
-        # Log
         writer.add_scalar(f"Phase{phase_num}/train_loss", avg_loss, global_epoch)
         writer.add_scalar(f"Phase{phase_num}/hm_loss", avg_hm, global_epoch)
         writer.add_scalar(f"Phase{phase_num}/off_loss", avg_off, global_epoch)
 
-        # Validate every 5 epochs
         val_metrics = None
         if global_epoch % 5 == 0 or epoch == n_epochs - 1:
             val_metrics = validate_epoch(model, val_data, device, cfg)
@@ -184,7 +181,6 @@ def train_phase(
             if val_metrics["val_f1_mean"] > best_f1:
                 best_f1 = val_metrics["val_f1_mean"]
                 no_improve = 0
-                # Save best checkpoint
                 torch.save({
                     "epoch": global_epoch,
                     "model_state_dict": model.state_dict(),
@@ -233,13 +229,11 @@ def main():
         cfg["data"]["root"], cfg["data"]["synapse_ids"]
     )
 
-    # Load validation image
     val_record = [r for r in records if r.synapse_id == args.fold]
     if not val_record:
         raise ValueError(f"Fold {args.fold} not found in synapse IDs")
     val_data = load_synapse(val_record[0])
 
-    # Create dataset
     train_dataset = ImmunogoldDataset(
         records=records,
         fold_id=args.fold,
@@ -263,7 +257,6 @@ def main():
         worker_init_fn=ImmunogoldDataset.worker_init_fn,
     )
 
-    # Build model
     pretrained = cfg["model"]["pretrained_weights"]
     if pretrained and not Path(pretrained).exists():
         print(f"Warning: CEM500K weights not found at {pretrained}, using ImageNet")

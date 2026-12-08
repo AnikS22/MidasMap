@@ -168,9 +168,6 @@ def create_loss_curve():
     phase3_epochs = np.array([13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23])
     phase3_loss = np.array([0.71, 0.68, 0.65, 0.63, 0.61, 0.60, 0.59, 0.58, 0.58, 0.57, 0.57])
 
-    all_epochs = np.concatenate([phase1_epochs, phase2_epochs, phase3_epochs])
-    all_loss = np.concatenate([phase1_loss, phase2_loss, phase3_loss])
-
     # Create visualization
     width = 1200
     height = 600

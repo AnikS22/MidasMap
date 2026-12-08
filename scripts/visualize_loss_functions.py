@@ -61,7 +61,6 @@ def create_loss_visualization():
     # Parameters
     alpha = 2
     beta = 4
-    gt_pos = 1.0  # Particle center
     gt_neg = 0.0  # Background
 
     # Positive loss: -log(pred) * (1-pred)^alpha
@@ -166,7 +165,6 @@ def create_loss_visualization():
     )
 
     l1 = np.abs(delta)
-    l2 = delta ** 2
 
     # Scale for plotting
     scale_x_r = plot_w / (delta[-1] - delta[0])

@@ -123,35 +123,6 @@ def match_detections_to_gt(
     return results
 
 
-def evaluate_fold(
-    detections: List[dict],
-    gt_annotations: Dict[str, np.ndarray],
-    match_radii: Optional[Dict[str, float]] = None,
-    has_6nm: bool = True,
-) -> Dict[str, dict]:
-    """
-    Evaluate detections for a single LOOCV fold.
-
-    Args:
-        detections: model predictions
-        gt_annotations: {'6nm': Nx2, '12nm': Mx2}
-        match_radii: per-class match radii
-        has_6nm: whether this fold has 6nm GT (False for S7, S15)
-
-    Returns:
-        Evaluation metrics dict.
-    """
-    gt_6nm = gt_annotations.get("6nm", np.empty((0, 2)))
-    gt_12nm = gt_annotations.get("12nm", np.empty((0, 2)))
-
-    results = match_detections_to_gt(detections, gt_6nm, gt_12nm, match_radii)
-
-    if not has_6nm:
-        results["6nm"]["note"] = "N/A (missing annotations)"
-
-    return results
-
-
 def compute_average_precision(
     detections: List[dict],
     gt_coords: np.ndarray,

@@ -8,49 +8,6 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
 
-def rotate_image(img, angle):
-    """Rotate image by angle (degrees)."""
-    return img.rotate(angle, expand=False, resample=Image.LANCZOS)
-
-
-def apply_elastic_deform(img_array, alpha=30, sigma=5):
-    """Simple elastic deformation."""
-    h, w = img_array.shape
-    x, y = np.meshgrid(np.arange(w), np.arange(h))
-
-    # Random displacement fields
-    np.random.seed(42)
-    dx = np.random.randn(h, w) * sigma
-    dy = np.random.randn(h, w) * sigma
-
-    # Smooth displacement
-    from scipy import ndimage
-    dx = ndimage.gaussian_filter(dx, sigma=sigma) * (alpha / 10.0)
-    dy = ndimage.gaussian_filter(dy, sigma=sigma) * (alpha / 10.0)
-
-    x_new = np.clip(x + dx, 0, w - 1).astype(np.float32)
-    y_new = np.clip(y + dy, 0, h - 1).astype(np.float32)
-
-    # Interpolate
-    deformed = np.zeros_like(img_array)
-    for i in range(h):
-        for j in range(w):
-            xi, yi = int(x_new[i, j]), int(y_new[i, j])
-            if 0 <= xi < w - 1 and 0 <= yi < h - 1:
-                wx = x_new[i, j] - xi
-                wy = y_new[i, j] - yi
-                deformed[i, j] = (
-                    (1 - wx) * (1 - wy) * img_array[yi, xi] +
-                    wx * (1 - wy) * img_array[yi, xi + 1] +
-                    (1 - wx) * wy * img_array[yi + 1, xi] +
-                    wx * wy * img_array[yi + 1, xi + 1]
-                )
-            else:
-                deformed[i, j] = img_array[i, j]
-
-    return deformed.astype(np.uint8)
-
-
 def create_augmentation_examples():
     """Create before/after examples for each augmentation."""
 
@@ -75,7 +32,6 @@ def create_augmentation_examples():
         target_h = int(target_w / aspect)
 
     img_small = img_pil.resize((target_w, target_h), Image.LANCZOS)
-    img_small_array = np.array(img_small, dtype=np.uint8)
 
     # Create canvas with white background
     canvas_width = 1600

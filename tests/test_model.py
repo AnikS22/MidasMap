@@ -1,6 +1,5 @@
 """Unit tests for model architecture."""
 
-import pytest
 import torch
 
 from src.model import ImmunogoldCenterNet, BiFPN

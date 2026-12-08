@@ -1,6 +1,5 @@
 """Unit tests for loss functions."""
 
-import pytest
 import torch
 
 from src.loss import cornernet_focal_loss, offset_loss, total_loss

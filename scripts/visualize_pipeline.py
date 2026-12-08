@@ -22,7 +22,6 @@ import argparse
 import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
 from matplotlib.gridspec import GridSpec
 import warnings
 warnings.filterwarnings('ignore')

@@ -14,7 +14,6 @@ Usage:
 """
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +30,7 @@ from src.postprocess import (
     sweep_confidence_threshold,
 )
 from src.preprocessing import discover_synapse_data, load_synapse
-from src.ensemble import ensemble_predict, sliding_window_inference
+from src.ensemble import ensemble_predict
 from src.visualize import overlay_annotations
 
 

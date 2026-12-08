@@ -9,8 +9,7 @@ Expected F1 gain: +1-3% over single forward pass.
 
 import numpy as np
 import torch
-import torch.nn.functional as F
-from typing import List, Optional
+from typing import List
 
 from src.model import ImmunogoldCenterNet
 

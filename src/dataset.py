@@ -8,8 +8,6 @@ Implements patch-based training with:
 - Albumentations pipeline with keypoint co-transforms
 """
 
-import random
-from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import albumentations as A

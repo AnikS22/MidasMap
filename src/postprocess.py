@@ -3,9 +3,8 @@ Post-processing: structural mask filtering, cross-class NMS, threshold sweep.
 """
 
 import numpy as np
-from scipy.spatial.distance import cdist
 from skimage.morphology import dilation, disk
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 
 def apply_structural_mask_filter(
@@ -97,7 +96,7 @@ def sweep_confidence_threshold(
     Returns:
         Dict with best threshold per class and overall.
     """
-    from src.evaluate import match_detections_to_gt, compute_f1
+    from src.evaluate import compute_f1
 
     best_thresholds = {}
     thresholds = np.arange(start, stop, step)

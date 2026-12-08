@@ -22,7 +22,7 @@ from torch.utils.data import DataLoader
 from src.dataset import ImmunogoldDataset
 from src.model import ImmunogoldCenterNet
 from src.loss import total_loss
-from src.preprocessing import discover_synapse_data, load_synapse
+from src.preprocessing import discover_synapse_data
 
 
 def set_seed(seed: int):

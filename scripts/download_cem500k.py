@@ -7,11 +7,9 @@ Usage:
 """
 
 import argparse
-import hashlib
 import os
 import sys
 import urllib.request
-from pathlib import Path
 
 
 CEM500K_URL = "https://zenodo.org/records/6453140/files/cem500k_mocov2_resnet50_200ep.pth.tar?download=1"
